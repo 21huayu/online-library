@@ -1,0 +1,39 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.online.library.mapper.BookCategoryMapper">
+    <resultMap id="BaseResultMap" type="com.online.library.entity.BookCategory">
+        <result column="book_id" property="bookId" />
+        <result column="category_2_id" property="category2Id" />
+    </resultMap>
+    
+    <insert id="insertBookCategory">
+        INSERT INTO book_category (book_id, category_2_id)
+        VALUES (#{bookId}, #{category2Id})
+    </insert>
+    
+    <insert id="insertBatch">
+        INSERT INTO book_category (book_id, category_2_id) VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.bookId}, #{item.category2Id})
+        </foreach>
+    </insert>
+    
+    <delete id="deleteByBookId">
+        DELETE FROM book_category WHERE book_id = #{bookId}
+    </delete>
+    
+    <delete id="deleteByCategory2Id">
+        DELETE FROM book_category WHERE category_2_id = #{category2Id}
+    </delete>
+    
+    <delete id="deleteBookCategory">
+        DELETE FROM book_category WHERE book_id = #{bookId} AND category_2_id = #{category2Id}
+    </delete>
+    
+    <select id="selectBookIdsByCategory2Id" resultType="java.lang.Long">
+        SELECT book_id FROM book_category WHERE category_2_id = #{category2Id}
+    </select>
+    
+    <select id="selectCategory2IdsByBookId" resultType="java.lang.Long">
+        SELECT category_2_id FROM book_category WHERE book_id = #{bookId}
+    </select>
+</mapper>

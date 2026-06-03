@@ -1,0 +1,103 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.online.library.mapper.BookMapper">
+    <resultMap id="BaseResultMap" type="com.online.library.entity.Book">
+        <id column="id" property="id" />
+        <result column="ts" property="ts" />
+        <result column="title" property="title" />
+        <result column="pingfen" property="pingfen" />
+        <result column="pingjia_renshu" property="pingjiaRenshu" />
+        <result column="chuban" property="chuban" />
+        <result column="neirong_jianjie" property="neirongJianjie" />
+        <result column="zuozhe_jianjie" property="zuozheJianjie" />
+        <result column="zuozhe" property="zuozhe" />
+        <result column="chubanshe" property="chubanshe" />
+        <result column="chubannian" property="chubannian" />
+        <result column="yeshu" property="yeshu" />
+        <result column="dingjia" property="dingjia" />
+        <result column="isbn" property="isbn" />
+        <result column="wuxing_pingjia" property="wuxingPingjia" />
+        <result column="sixing_pingjia" property="sixingPingjia" />
+        <result column="sanxing_pingjia" property="sanxingPingjia" />
+        <result column="erxing_pingjia" property="erxingPingjia" />
+        <result column="yixing_pingjia" property="yixingPingjia" />
+    </resultMap>
+    
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM books WHERE id = #{id}
+    </select>
+    
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM books ORDER BY id
+    </select>
+    
+    <select id="selectByTitle" resultMap="BaseResultMap">
+        SELECT * FROM books WHERE title LIKE CONCAT('%', #{title}, '%') ORDER BY pingfen DESC
+    </select>
+    
+    <select id="selectByAuthor" resultMap="BaseResultMap">
+        SELECT * FROM books WHERE zuozhe LIKE CONCAT('%', #{author}, '%') ORDER BY pingfen DESC
+    </select>
+    
+    <select id="selectByPublisher" resultMap="BaseResultMap">
+        SELECT * FROM books WHERE chubanshe LIKE CONCAT('%', #{publisher}, '%') ORDER BY pingfen DESC
+    </select>
+    
+    <select id="selectByCategory2Id" resultMap="BaseResultMap">
+        SELECT b.* FROM books b
+        INNER JOIN book_category bc ON b.id = bc.book_id
+        WHERE bc.category_2_id = #{category2Id}
+        ORDER BY b.pingfen DESC
+    </select>
+    
+    <select id="selectByCategory1Id" resultMap="BaseResultMap">
+        SELECT DISTINCT b.* FROM books b
+        INNER JOIN book_category bc ON b.id = bc.book_id
+        INNER JOIN category_2 c2 ON bc.category_2_id = c2.id
+        WHERE c2.category_1_id = #{category1Id}
+        ORDER BY b.pingfen DESC
+    </select>
+    
+    <select id="searchBooks" resultMap="BaseResultMap">
+        SELECT * FROM books
+        WHERE title LIKE CONCAT('%', #{keyword}, '%')
+           OR zuozhe LIKE CONCAT('%', #{keyword}, '%')
+           OR chubanshe LIKE CONCAT('%', #{keyword}, '%')
+           OR neirong_jianjie LIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY pingfen DESC
+    </select>
+    
+    <insert id="insertBook" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO books (ts, title, pingfen, pingjia_renshu, chuban, neirong_jianjie, zuozhe_jianjie,
+                          zuozhe, chubanshe, chubannian, yeshu, dingjia, isbn,
+                          wuxing_pingjia, sixing_pingjia, sanxing_pingjia, erxing_pingjia, yixing_pingjia)
+        VALUES (#{ts}, #{title}, #{pingfen}, #{pingjiaRenshu}, #{chuban}, #{neirongJianjie}, #{zuozheJianjie},
+                #{zuozhe}, #{chubanshe}, #{chubannian}, #{yeshu}, #{dingjia}, #{isbn},
+                #{wuxingPingjia}, #{sixingPingjia}, #{sanxingPingjia}, #{erxingPingjia}, #{yixingPingjia})
+    </insert>
+    
+    <update id="updateBook">
+        UPDATE books SET
+            title = #{title},
+            pingfen = #{pingfen},
+            pingjia_renshu = #{pingjiaRenshu},
+            chuban = #{chuban},
+            neirong_jianjie = #{neirongJianjie},
+            zuozhe_jianjie = #{zuozheJianjie},
+            zuozhe = #{zuozhe},
+            chubanshe = #{chubanshe},
+            chubannian = #{chubannian},
+            yeshu = #{yeshu},
+            dingjia = #{dingjia},
+            isbn = #{isbn},
+            wuxing_pingjia = #{wuxingPingjia},
+            sixing_pingjia = #{sixingPingjia},
+            sanxing_pingjia = #{sanxingPingjia},
+            erxing_pingjia = #{erxingPingjia},
+            yixing_pingjia = #{yixingPingjia}
+        WHERE id = #{id}
+    </update>
+    
+    <delete id="deleteBook">
+        DELETE FROM books WHERE id = #{id}
+    </delete>
+</mapper>

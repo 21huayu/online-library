@@ -1,0 +1,30 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.online.library.mapper.ReaderMapper">
+    <resultMap id="BaseResultMap" type="com.online.library.entity.Reader">
+        <id column="reader_id" property="readerId" />
+        <result column="username" property="userName" />
+        <result column="password_hash" property="passwordHash" />
+        <result column="email" property="email" />
+        <result column="phone" property="phone" />
+        <result column="real_name" property="realName" />
+        <result column="register_date" property="registerDate" />
+        <result column="status" property="status" />
+    </resultMap>
+    <select id="selectByUsername" resultMap="BaseResultMap">
+        SELECT * FROM readers WHERE username = #{userName}
+    </select>
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM readers WHERE reader_id = #{readerId}
+    </select>
+    <insert id="insertReader" useGeneratedKeys="true" keyProperty="readerId">
+        INSERT INTO readers (username, password_hash, email, phone, real_name, register_date, status)
+        VALUES (#{userName}, #{passwordHash}, #{email}, #{phone}, #{realName}, #{registerDate}, #{status})
+    </insert>
+    <update id="updateReader">
+        UPDATE readers SET password_hash = #{passwordHash}, email = #{email}, phone = #{phone}, real_name = #{realName}, status = #{status} WHERE reader_id = #{readerId}
+    </update>
+    <delete id="deleteReader">
+        DELETE FROM readers WHERE reader_id = #{readerId}
+    </delete>
+    
+</mapper>

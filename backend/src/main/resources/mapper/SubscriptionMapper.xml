@@ -1,0 +1,46 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.online.library.mapper.SubscriptionMapper">
+    <resultMap id="BaseResultMap" type="com.online.library.entity.Subscription">
+        <id column="sub_id" property="subId" />
+        <result column="reader_id" property="readerId" />
+        <result column="book_id" property="bookId" />
+        <result column="subscribe_time" property="subscribeTime" />
+    </resultMap>
+    
+    <select id="selectBySubId" resultMap="BaseResultMap">
+        SELECT * FROM subscriptions WHERE sub_id = #{subId}
+    </select>
+    
+    <select id="selectByReaderIdAndBookId" resultMap="BaseResultMap">
+        SELECT * FROM subscriptions WHERE reader_id = #{readerId} AND book_id = #{bookId}
+    </select>
+    
+    <select id="selectByReaderId" resultMap="BaseResultMap">
+        SELECT * FROM subscriptions WHERE reader_id = #{readerId} ORDER BY subscribe_time DESC
+    </select>
+    
+    <select id="selectByBookId" resultMap="BaseResultMap">
+        SELECT * FROM subscriptions WHERE book_id = #{bookId} ORDER BY subscribe_time DESC
+    </select>
+    
+    <insert id="insertSubscription" useGeneratedKeys="true" keyProperty="subId">
+        INSERT INTO subscriptions (reader_id, book_id, subscribe_time)
+        VALUES (#{readerId}, #{bookId}, #{subscribeTime})
+    </insert>
+    
+    <delete id="deleteBySubId">
+        DELETE FROM subscriptions WHERE sub_id = #{subId}
+    </delete>
+    
+    <delete id="deleteByReaderIdAndBookId">
+        DELETE FROM subscriptions WHERE reader_id = #{readerId} AND book_id = #{bookId}
+    </delete>
+    
+    <delete id="deleteByReaderId">
+        DELETE FROM subscriptions WHERE reader_id = #{readerId}
+    </delete>
+    
+    <delete id="deleteByBookId">
+        DELETE FROM subscriptions WHERE book_id = #{bookId}
+    </delete>
+</mapper>

@@ -1,0 +1,34 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.online.library.mapper.Category2Mapper">
+    <resultMap id="BaseResultMap" type="com.online.library.entity.Category2">
+        <id column="id" property="id" />
+        <result column="title" property="title" />
+        <result column="category_1_id" property="category1Id" />
+        <result column="ts" property="ts" />
+    </resultMap>
+    
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM category_2 WHERE id = #{id}
+    </select>
+    
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM category_2 ORDER BY id
+    </select>
+    
+    <select id="selectByCategory1Id" resultMap="BaseResultMap">
+        SELECT * FROM category_2 WHERE category_1_id = #{category1Id} ORDER BY id
+    </select>
+    
+    <insert id="insertCategory2" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO category_2 (title, category_1_id, ts)
+        VALUES (#{title}, #{category1Id}, #{ts})
+    </insert>
+    
+    <update id="updateCategory2">
+        UPDATE category_2 SET title = #{title}, category_1_id = #{category1Id} WHERE id = #{id}
+    </update>
+    
+    <delete id="deleteCategory2">
+        DELETE FROM category_2 WHERE id = #{id}
+    </delete>
+</mapper>
